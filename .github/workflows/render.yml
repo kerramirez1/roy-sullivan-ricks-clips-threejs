@@ -10,7 +10,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0,1,2,3,4,5,6,7]
+        include:
+          - {chunk: 0, start: 0, end: 225}
+          - {chunk: 1, start: 225, end: 450}
+          - {chunk: 2, start: 450, end: 675}
+          - {chunk: 3, start: 675, end: 900}
+          - {chunk: 4, start: 900, end: 1125}
+          - {chunk: 5, start: 1125, end: 1350}
+          - {chunk: 6, start: 1350, end: 1575}
+          - {chunk: 7, start: 1575, end: 1800}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,8 +38,8 @@ jobs:
           SHOW_CAPTIONS: 'true'
           CAPTION_LANG: 'en'
           CHUNK_MODE: '1'
-          START_FRAME: ${{ matrix.chunk * 225 }}
-          END_FRAME: ${{ (matrix.chunk + 1) * 225 }}
+          START_FRAME: ${{ matrix.start }}
+          END_FRAME: ${{ matrix.end }}
           OUT_MP4: output/chunk-${{ matrix.chunk }}.mp4
         run: node scripts/render.mjs
       - uses: actions/upload-artifact@v4
