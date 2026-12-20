@@ -1,0 +1,18 @@
+{
+  "name": "roy-sullivan-ricks-clips-v2",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Animation-Skills & Motion-Critic upgraded 9:16 Three.js stickman short (persistent 3D world, TwoBoneIK planted feet, 7 unique characters, 26 framings, automated proof pipeline)",
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "lint": "node scripts/lint-motion.mjs",
+    "sfx": "node scripts/sfx-generator.mjs",
+    "proofs": "node scripts/generate-proofs.mjs",
+    "render": "node scripts/render.mjs",
+    "render:draft": "WIDTH=540 HEIGHT=960 FPS=24 node scripts/render.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^23.10.4",
+    "three": "^0.170.0"
+  }
+}
